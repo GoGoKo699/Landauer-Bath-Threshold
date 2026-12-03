@@ -6,7 +6,7 @@ The educational anchor is **Sai Vinjanampathy and Janet Anders, “Quantum Therm
 
 The project asks how much heat a memory reset must dissipate into one prescribed thermal bath. A global unitary resets the memory while the bath qubit gaps become increasingly alike. Which detuning scales permit the Landauer heat, and what is the minimum when the collective detuning stays finite and positive?
 
-The review supplies the thermodynamic and channel language. The additional steps developed here connect that language to the spectral obstruction, the explicit bath construction, and the exact critical heat obtained by counting and matching bath energy ranks. The [scientific account](../science/README.md) contains the proofs.
+The review supplies the thermodynamic and channel language. The additional steps developed here connect that language to the spectral obstruction, the explicit bath construction, and the exact costs of full and partial reset obtained by matching bath energy ranks. The [scientific account](../science/README.md) contains the proofs.
 
 <a id="reading-route"></a>
 ## 1. A focused route through the review
@@ -545,3 +545,11 @@ The converse minimizes a different finite objective first. It adds a fixed energ
 The curve satisfies $`A(u+1)=e^\alpha A(u)`$. If $`\ln d/\alpha`$ is an integer, a fixed shift of exactly that many shells multiplies the count by $`d`$. The resulting heat is $`\beta Q_{\mathrm{crit}}=\ln d`$. Otherwise the fractional shell position changes under rank matching. The phase distribution incurs a strictly positive relative-entropy cost, which gives the excess heat in the [critical heat proof](../science/critical_heat.md#resonance-and-limiting-cases).
 
 The finite positive window, the divergent regime in [§8](#threshold), and the zero-detuning endpoint involve different limits. The calculation above uses a strictly positive limiting shell variance.
+
+## 10. Trade heat for a prescribed reset error
+
+A finite failure penalty $`\lambda\Delta`$ lets a basis state land outside the reset sector at a cost. At offset $`v`$, the reset sector contributes $`A(v)`$ and the other $`d-1`$ labels contribute $`(d-1)A(v-\lambda)`$. Matching the sum to $`dA(u)`$ gives $`T_\lambda(u)`$. Increasing $`\lambda`$ raises only the cost of a failure, so the slope of the optimal penalized cost is the failure probability. The physical heat is the penalized cost minus that penalty contribution. This is the [rank and slope calculation](../science/accuracy_heat_frontier.md#rearrangement-and-the-limiting-slope).
+
+The sort starts from a mixed memory. To make the channel work on an unknown memory, let a small subset of the existing thermal pairs choose a Weyl unitary on it. Their thermal basis states fall into bins whose total probabilities approach equal weights. With equally weighted Weyl operations the memory becomes mixed and independent of its reference. The actual finite bins approximate this operation, and their diagonal control leaves those pairs' energy fixed. The remaining pairs perform the sort. This illustrates how an explicit channel implementation accounts for a physical source of randomization in the sense discussed in VA16 §4.1. [Full construction and heat bound](../science/accuracy_heat_frontier.md#one-unitary-for-every-input)
+
+For a bit choose $`\alpha=\ln\phi`$, where $`\phi=(1+\sqrt5)/2`$, and set $`\lambda=3`$. One shell shift has the correct total count because $`\phi+\phi^{-2}=2`$. The two destination sectors then retain the thermal relative weight $`\phi^{-3}`$. Failure occurs with probability $`1/(1+\phi^3)\approx0.190983`$, and the mean bath gain is $`\beta Q=\ln\phi(1-3/(1+\phi^3))\approx0.205502`$. It equals the entropy lost by the memory. At vanishing error, reversibility would instead require an integer displacement $`\ln2/\ln\phi`$, which fails at this same temperature. [Proof of the saturation condition](../science/accuracy_heat_frontier.md#when-the-entropy-decrease-heat-is-attainable)

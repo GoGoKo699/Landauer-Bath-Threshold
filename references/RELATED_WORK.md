@@ -38,6 +38,8 @@ Mohammady, Mohseni, and Omar optimize over joint unitaries for finite-dimensiona
 
 The critical heat theorem uses the finite sorting rule on the specified paired thermal bath. A within-shell limit gives the smoothed cumulative counts and their rank displacement. A fixed penalty for reset failure translates that count into an all-unitary heat lower bound, including sequences with arbitrary vanishing error. The absolute heat in this joint limit is the additional result.
 
+The [accuracy–heat frontier](../science/accuracy_heat_frontier.md) evaluates the optimum at every fixed channel error in this joint limit. The spectral ordering inherits finite-bath majorization. Near-uniform Weyl averaging controlled by a vanishing fraction of the original bath extends the mixed-input optimum to worst-input heat and reference-sensitive accuracy. The equality condition for partial reset uses the positive finite shell spread. It requires a common integer shell displacement for the target and failure sectors.
+
 ## Spectral requirements and controlled cooling
 
 ### [T23]: spectral shape and occupied weight already matter

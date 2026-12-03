@@ -4,6 +4,8 @@
 
 The detuning threshold identifies when the Landauer heat is attainable. At the threshold scale, the gap between adjacent excitation shells and the thermal spread *within* each shell are both relevant. The exact heat is determined by how the ranks of bath states move when the reset must accommodate all memory labels in the reset sector.
 
+This page treats the vanishing-error endpoint. The [accuracy–heat frontier](accuracy_heat_frontier.md) gives the optimal heat at a fixed nonzero half-diamond error and the corresponding entropy-decrease saturation condition.
+
 ## The exact heat curve
 
 Use the paired bath and single joint unitary of the [model](model.md). The memory dimension $`d\ge2`$, baseline gap $`\Delta>0`$ and inverse temperature $`\beta>0`$ are fixed. Write

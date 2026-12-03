@@ -17,7 +17,7 @@ The allocation is **14 background/preliminaries milestones and 16 narrative/inno
 | [§2.4, pp. 6–7](https://arxiv.org/pdf/1508.06099v2#page=6) | Erasure with accessible quantum side information. |
 | [§4.1, pp. 17–20](https://arxiv.org/pdf/1508.06099v2#page=17) | Quantum channels, unitary dilation, relative entropy, and contractivity. |
 
-An anchor pointer marked **context** supplies the physical or mathematical setting. The accompanying **project-supplied** pointer identifies an argument developed or explicitly imported in the repository's proofs. These include the spectral witness, the compression certificate, the collective-detuning threshold, and the critical heat curve. The [source guide](../references/LITERATURE.md) records their antecedents.
+An anchor pointer marked **context** supplies the physical or mathematical setting. The accompanying **project-supplied** pointer identifies an argument developed or explicitly imported in the repository's proofs. These include the spectral witness, the compression certificate, the collective-detuning threshold, and the critical-window accuracy–heat frontier. The [source guide](../references/LITERATURE.md) records their antecedents.
 
 <a id="background-preliminaries"></a>
 ## Background / preliminaries
@@ -167,7 +167,7 @@ M01–M14 assemble the objects, operational distinctions, and quantifiers needed
 <a id="narrative-innovation"></a>
 ## Narrative / innovation
 
-M15–M19 build the obstruction. M20–M24 build a small-gap compression protocol and M25–M27 realize it inside the physical bath. M28 combines these branches into the threshold. M29–M30 count and match the bath energy ranks to find the minimum heat at finite positive detuning.
+M15–M19 build the obstruction. M20–M24 build a small-gap compression protocol and M25–M27 realize it inside the physical bath. M28 combines these branches into the threshold. M29–M30 count and match bath energy ranks to find the minimum heat at finite positive detuning for each allowed reset error.
 
 <a id="m15"></a>
 ### M15. A multiplicative spectral witness
@@ -320,11 +320,11 @@ M15–M19 build the obstruction. M20–M24 build a small-gap compression protoco
 - **Source pointers:** VA16 §§2.1 and 2.3 for context; project-supplied [shell counts](../science/critical_heat.md#counting-thermally-occupied-shells), [matching reset](../science/critical_heat.md#matching-reset-and-all-unitary-converse), and the [worked example](ANCHOR_BRIDGE.md#critical-heat-example). For the bandwidth comparison, see the [dense-gap consequence](../science/theorem.md#a-dense-gap-regime-that-still-has-excess-heat).
 
 <a id="m30"></a>
-### M30. Exact critical heat, optimality, and resonance
+### M30. Optimize the heat at a prescribed reset error
 
-**Central question:** Why is the rank-matched heat optimal over all allowed unitaries, and when is it reversible?
+**Central question:** How does a real failure penalty fix the optimal heat at a chosen half-diamond error, and when does that heat reach the entropy-decrease bound?
 
-- **Understanding target:** Explain why penalizing failure at a fixed energy first gives a lower bound for arbitrary vanishing-error sequences, and why the large-bath limit precedes removal of the penalty constraint. Recover the heat $`\alpha\mathbb E[T(U)-U]`$ and explain why $`\ln d/\alpha\in\mathbb Z`$ gives a rigid shell shift with zero excess. State the distinct scope of the finite positive heat curve and the threshold at diverging detuning.
-- **Dependencies and story role:** M09–M11, M14, and M28–M29. Combines the exact lower bound, attaining permutation, and resonance criterion with the earlier attainability threshold.
-- **Conceptual connection:** The heat excess measures the distortion in the thermally occupied shell phase under spectral matching. The shape of that phase distribution determines whether reversibility is attainable under the specified global control.
-- **Source pointers:** VA16 §§2.1, 2.3–2.4, and 4.1 frame the task; see the [exact curve](../science/critical_heat.md#the-exact-heat-curve), [all-unitary converse](../science/critical_heat.md#matching-reset-and-all-unitary-converse), [resonance](../science/critical_heat.md#resonance-and-limiting-cases), [threshold](../science/theorem.md), and [related work](../references/RELATED_WORK.md).
+- **Understanding target:** Derive the two-sector count after adding the penalty and interpret the slope as a failure probability. Explain why the in-bath Weyl average converts the mixed-input optimizer into a reference-safe construction without changing the controlling pairs' energy. Recover the two integer conditions for saturation and compare the golden-ratio example with full reset at the same temperature.
+- **Dependencies and story role:** M07, M09–M11, M14, and M28–M29. Connects the fixed-error curve and its attaining protocol to the full-reset endpoint and the earlier collective threshold.
+- **Conceptual connection:** A finite-error reset sorts into two competing sectors. The heat reaches the entropy-decrease bound when both sectors fit a common integer shift of the occupied shells.
+- **Source pointers:** VA16 §§2.1, 2.3–2.4, and 4.1 frame the task. The [rank and slope calculation](../science/accuracy_heat_frontier.md#rearrangement-and-the-limiting-slope), [channel construction](../science/accuracy_heat_frontier.md#one-unitary-for-every-input), [resonance proof](../science/accuracy_heat_frontier.md#when-the-entropy-decrease-heat-is-attainable), and [worked example](ANCHOR_BRIDGE.md#10-trade-heat-for-a-prescribed-reset-error) are project-supplied.

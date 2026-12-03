@@ -41,6 +41,7 @@ The seed is `20261028`; additional finite tests use their explicitly recorded fi
 | Binomial expansion | Exact integer cumulative counts at every shell below accepted cutoffs | Check the finite rank certificate independently of logarithmic approximations. |
 | Uniform explicit selector | Exact rank condition for small gaps and large virtual baths | Check representative cases of the selector used in the joint-limit proof. |
 | Critical-window heat | Finite grouped rank sorting and independent quadrature of the limiting rank map | Check heat normalization, resonance, and convergence in representative critical-window baths. |
+| Heat at fixed error | Exact one-pair permutation enumeration, exact Gibbs bucket weights, and finite ranks versus limiting quadrature | Check the penalty convention, thermal control weights, and finite convergence at resonant and generic points. |
 
 The implementation is split by role: [spectral.py](../src/landauer_bath/spectral.py), [compression.py](../src/landauer_bath/compression.py), and [optimization.py](../src/landauer_bath/optimization.py). The tests are in [test_scientific_checks.py](../tests/test_scientific_checks.py); [run_checks.py](../scripts/run_checks.py) generates the committed tables and figures.
 
@@ -63,6 +64,25 @@ The target-first order gives maximal target population and minimizes heat among 
 | $`\ln 2`$ | 0.05 | 0.693147181 | 0.702200021 | 0.689294147 | 0.697797946 |
 
 All three cases have $`d=2`$. The resonant example has $`\alpha=\ln 2`$ and limiting heat $`\ln 2`$. The [regression tests](../tests/test_critical_heat.py) compare the grouped sorts with the full basis for two bath pairs and memory dimensions two and three. They also check the three quadrature fixtures and their agreement with the large finite baths. The limiting theorem and the complete-channel guarantee follow from their analytical proofs.
+
+## Heat at a fixed error
+
+Run the [frontier check](../scripts/check_accuracy_heat.py) from the repository root.
+
+```bash
+python scripts/check_accuracy_heat.py
+```
+
+The script enumerates all permutations of a one-pair, one-bit model with integer energies and exact rational Gibbs probabilities. It compares the exact penalized objective to the grouped rank calculation at a noninteger penalty in baseline-gap units. A second exact check uses six thermal qubits to reproduce the control-bucket load bound. The large-bath calculation integrates the limiting rank and slope over one period of the folded Gibbs density and compares it to grouped rank sorting at $`N=24,96,256`$.
+
+At $`c=0.05`$, the [reversible partial-reset example](../science/accuracy_heat_frontier.md#when-the-entropy-decrease-heat-is-attainable) gives the following dimensionless heats. The finite rows use a maximally mixed memory. The proof of the frontier supplies the worst-input heat and half-diamond accuracy.
+
+| Bath pairs | Population failure | $`\beta Q`$ |
+|---:|---:|---:|
+| 24 | 0.207800217 | 0.192996566 |
+| 96 | 0.195367327 | 0.203191409 |
+| 256 | 0.192639035 | 0.204967701 |
+| Limit | 0.190983006 | 0.205501983 |
 
 ## Reference run
 
