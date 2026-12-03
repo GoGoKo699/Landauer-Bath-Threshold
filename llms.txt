@@ -11,6 +11,8 @@ Canonical science:
   paired realization P1 and dense-energy-difference consequence.
 - science/critical_heat.md: exact positive-window heat formula, Gaussian shell
   counts, matching spectral sorter, all-unitary penalty bound and resonance.
+- science/accuracy_heat_frontier.md: exact heat at prescribed half-diamond
+  error, energy-neutral in-bath Weyl averaging and partial-reset resonances.
 - science/spectral_obstruction.md: complex spectral moment, continuity proof,
   all-unitary finite-error converse and bounded squared-detuning extension.
 - science/compression.md: finite cumulative-binomial certificate, completed
@@ -42,6 +44,8 @@ Attribution and verification:
 - verification/CLAIMS.md: each central statement and its proof/check evidence.
 - scripts/run_checks.py: deterministic finite numerical reproduction.
 - scripts/check_critical_heat.py: critical curve and finite spectral sorting.
+- scripts/check_accuracy_heat.py: fixed-error curve, exact finite rank check
+  and reversible partial-reset example.
 - results/: committed reference data; use the verification guide to interpret.
 - provenance/README.md: source roles and AI-assistance disclosure.
 
@@ -62,6 +66,9 @@ Essential distinctions:
 - At finite positive c, the critical-window optimum is an exact asymptotic
   heat and the sorter attains it uniformly over inputs. It equals ln(d)/beta
   exactly at resonance. The finite certificates retain their stated scope.
+- For a fixed positive error, the optimum uses a real failure penalty. The
+  entropy-decrease heat is attained exactly when its Gibbs penalty and the
+  associated displacement are integer shell spacings.
 - The all-unitary converse does not imply an efficient circuit. Finite checks
   do not establish the asymptotic or universal quantifiers on their own.
 - The general unpaired extension is a converse only.
@@ -70,8 +77,8 @@ Essential distinctions:
 Reading intentions:
 - For a conceptual introduction: learning/README, ANCHOR_BRIDGE, then the
   milestones and their linked canonical scientific sections.
-- For the main results: model, theorem, and critical_heat. Follow each page’s
-  links to its proof ingredients.
+- For the main results: model, theorem, critical_heat and
+  accuracy_heat_frontier. Follow each page’s links to its proof ingredients.
 - For implementation: compression, paired_bath, then verification.
 - For significance or priority: interpretation and RELATED_WORK together.
 - For a numerical plot: inspect its generating code and table, and retain

@@ -32,6 +32,12 @@ A spectral-sorting unitary attains the optimum uniformly over memory inputs, inc
 
 For a one-bit memory with $`\beta\Delta=1`$ and $`c=0.05`$, the minimum is about $`0.72314\,k_{\mathrm B}T`$. The Landauer value is about $`0.69315\,k_{\mathrm B}T`$. [Formula, proof and finite calculation](science/critical_heat.md)
 
+## Exact heat at a prescribed error
+
+At the same finite positive $`c`$, the [accuracy–heat frontier](science/accuracy_heat_frontier.md) gives the minimum asymptotic heat for each allowed half-diamond reset error $`\varepsilon`$. For an interior error, sort the bath energies after adding a penalty $`\lambda\Delta`$ to output states outside the reset sector. The derivative of the limiting penalized cost fixes $`\varepsilon`$. A Weyl average controlled by a vanishing fraction of the original bath pairs makes the sorted protocol work uniformly on unknown inputs, including inputs entangled with a reference. The controlling pairs exchange zero heat.
+
+The optimal heat equals the entropy-decrease bound at discrete error targets. For a bit at $`\beta\Delta=\ln((1+\sqrt5)/2)`$, an error of about $`0.190983`$ attains that bound at heat $`0.205502\,k_{\mathrm B}T`$, although full reset at the same temperature and collective detuning has positive excess heat. [Frontier and resonance proof](science/accuracy_heat_frontier.md#when-the-entropy-decrease-heat-is-attainable)
+
 ## What establishes the threshold
 
 **A spectral obstruction.** The unitary-invariant quantity $`\mathrm{Tr}\rho^{1+it}`$ detects residual spectral structure weighted by Gibbs probability. Combined with the exact Landauer identity and a dimension-independent continuity bound, it gives an explicit finite lower bound on excess heat. A bounded total squared detuning leaves a nonzero obstruction.
@@ -53,6 +59,7 @@ Start with the [scientific route](science/README.md) or go directly to the [mode
 | What apparatus and heat objective are allowed? | [Model and conventions](science/model.md) |
 | What is the precise necessary-and-sufficient result? | [Threshold theorem](science/theorem.md) |
 | What is the exact optimal heat at finite positive collective detuning? | [Critical heat theorem](science/critical_heat.md) |
+| How much heat is needed at an allowed channel error? | [Accuracy–heat frontier](science/accuracy_heat_frontier.md) |
 | Why does the obstruction cover every unitary? | [Spectral obstruction](science/spectral_obstruction.md) |
 | How is the permutation completed, and why is its heat bounded? | [Small-gap compression](science/compression.md) |
 | How does the physical bath supply the virtual qubits? | [Paired-bath construction](science/paired_bath.md) |
@@ -66,7 +73,7 @@ The [LLM reading guide](llms.txt) maps questions to these authoritative files.
 
 The educational anchor is **Sai Vinjanampathy and Janet Anders, _Quantum Thermodynamics_ (2016)**, using [arXiv:1508.06099v2](https://arxiv.org/abs/1508.06099v2). Selected sections introduce heat, work, erasure, side information, and quantum maps.
 
-Start with the [learning guide](learning/README.md). The [source-to-project bridge](learning/ANCHOR_BRIDGE.md) translates the review's conventions and develops the steps needed for this particular bath. The [30-milestone map](learning/MILESTONES.md) contains 14 background milestones and 16 following the contribution, from the spectral obstruction and complete compression to the threshold and its physical meaning. Exact statements and specialist proofs remain in `science/`.
+Start with the [learning guide](learning/README.md). The [source-to-project bridge](learning/ANCHOR_BRIDGE.md) translates the review's conventions and develops the steps needed for this particular bath. The [30-milestone map](learning/MILESTONES.md) contains 14 background milestones and 16 following the contribution, from the spectral obstruction and complete compression to the threshold and the heat cost at a prescribed error. Exact statements and specialist proofs remain in `science/`.
 
 ## Reproduce the finite checks
 
@@ -79,6 +86,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python scripts/run_checks.py
 python scripts/check_critical_heat.py
+python scripts/check_accuracy_heat.py
 ```
 
 On Windows, activate with `.venv\Scripts\Activate.ps1`. The [verification guide](verification/README.md) explains the finite-unitary checks, optimization comparisons, exact permutation tests, binomial certificates, generated figures and committed reference outputs. The general theorem is established by the analytical proofs.
