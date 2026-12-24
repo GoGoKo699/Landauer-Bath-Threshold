@@ -4,7 +4,7 @@
 
 This map records the project's understanding targets and their scientific dependencies. The **single educational anchor** is Sai Vinjanampathy and Janet Anders, *Quantum Thermodynamics* (2016), [arXiv:1508.06099v2](https://arxiv.org/abs/1508.06099v2). The [bridge](ANCHOR_BRIDGE.md) translates its notation and connects its treatment to the present model.
 
-The allocation is **14 background/preliminaries milestones and 16 narrative/innovation milestones**. The background connects quantum states, thermal populations, heat, channel accuracy, spectral constraints, and probability. The narrative first combines the obstruction and the construction into the threshold theorem, then uses a finer spectral count to obtain the exact heat at finite positive collective detuning. The scientific pages supply the specialist calculations.
+The allocation is **14 background/preliminaries milestones and 16 narrative/innovation milestones**. The background connects quantum states, thermal populations, heat, channel accuracy, spectral constraints, and probability. The narrative first combines the obstruction and the construction into the paired threshold, extends the test to arbitrary bounded gaps, then uses a finer spectral count to obtain the exact heat at finite positive collective detuning. The scientific pages supply the specialist calculations.
 
 ## Source conventions
 
@@ -159,7 +159,7 @@ M01–M14 assemble the objects, operational distinctions, and quantifiers needed
 
 **Central question:** What single physical and mathematical question do the background ingredients define?
 
-- **Understanding target:** Give a coherent account of the memory, $`N`$ physical pairs, product Gibbs input, allowed drive, complete-bath heat, two accuracy notions, fixed parameters, and nonresonance. Distinguish a prescribed bath spectrum from an independently engineered or refreshed reservoir.
+- **Understanding target:** Give a coherent account of the memory, $`N`$ physical pairs, product Gibbs input, allowed drive, complete-bath heat, two accuracy notions, fixed parameters, and nonresonance. Identify how the general model replaces the pairs by $`n`$ independent qubits with bounded gaps. Distinguish a prescribed bath spectrum from an independently engineered or refreshed reservoir.
 - **Dependencies and story role:** M01–M13. Integrates the background into the exact task that the theorem answers.
 - **Conceptual connection:** Reversible erasure requires compatibility between the apparatus, its thermally weighted spectrum, and the output-channel objective.
 - **Source pointers:** VA16 §§2.1, 2.3–2.4, and 4.1; the complete [model](../science/model.md) and [threshold statement](../science/theorem.md#t1-exact-attainability-threshold).
@@ -167,7 +167,7 @@ M01–M14 assemble the objects, operational distinctions, and quantifiers needed
 <a id="narrative-innovation"></a>
 ## Narrative / innovation
 
-M15–M19 build the obstruction. M20–M24 build a small-gap compression protocol and M25–M27 realize it inside the physical bath. M28 combines these branches into the threshold. M29–M30 count and match bath energy ranks to find the minimum heat at finite positive detuning for each allowed reset error.
+M15–M19 build the obstruction. M20–M24 build a small-gap compression protocol and M25–M27 realize it inside the physical bath. M28 combines these branches into the paired threshold and connects it to the general frequency criterion. M29–M30 count and match bath energy ranks to find the minimum heat at finite positive detuning for each allowed reset error.
 
 <a id="m15"></a>
 ### M15. A multiplicative spectral witness
@@ -214,10 +214,10 @@ M15–M19 build the obstruction. M20–M24 build a small-gap compression protoco
 
 **Central question:** Why does bounded accumulated squared detuning rule out reversible erasure at nonresonance?
 
-- **Understanding target:** Relate the logarithm of the bath product to $`c_N=N(\delta_N/\Delta)^2`$, explain the positive limiting heat floor when $`c_N`$ is bounded, and use a bounded subsequence to handle failure of divergence. Identify why the argument becomes inconclusive at resonance.
+- **Understanding target:** Relate the logarithm of the bath product to $`c_N=N(\delta_N/\Delta)^2`$, explain the positive limiting heat floor when $`c_N`$ is bounded, and use a bounded subsequence to handle failure of divergence. Identify why the argument becomes inconclusive at resonance and how a common drift can shift the aligned frequency.
 - **Dependencies and story role:** M13 and M17–M18. Completes the necessary half of the threshold.
 - **Conceptual connection:** The relevant stability scale depends on thermally weighted phase accumulation, not merely on the number of distinct energy differences.
-- **Source pointers:** VA16 §2.3 supplies finite-resource context; project-supplied [positive-floor argument](../science/spectral_obstruction.md#bounded-collective-detuning-leaves-a-positive-floor) and [resonance qualification](../science/spectral_obstruction.md#resonance-is-an-actual-exception).
+- **Source pointers:** VA16 §2.3 supplies finite-resource context; project-supplied [positive-floor argument](../science/spectral_obstruction.md#bounded-collective-detuning-leaves-a-positive-floor) and [resonance qualification](../science/spectral_obstruction.md#resonance-is-an-actual-exception). Compare the [shared drift example](ANCHOR_BRIDGE.md#shared-drift).
 
 <a id="m20"></a>
 ### M20. Capacity for small-gap compression
@@ -300,14 +300,14 @@ M15–M19 build the obstruction. M20–M24 build a small-gap compression protoco
 - **Source pointers:** VA16 §§2.1 and 4.1 supply context; project-supplied [channel and heat accounting](../science/paired_bath.md#4-exact-channel-decomposition-and-heat-accounting), [activity tail](../science/paired_bath.md#5-an-explicit-bound-on-inactive-sectors), and [P1](../science/theorem.md#p1-from-a-virtual-bath-to-the-physical-pairs).
 
 <a id="m28"></a>
-### M28. The three-way threshold equivalence
+### M28. From the paired threshold to the general gap criterion
 
-**Central question:** Why are the scalar erasure task, diverging collective detuning, and universal reset-channel task equivalent?
+**Central question:** Which features of a prescribed product bath determine whether one permutation can erase an unknown memory at Landauer heat?
 
-- **Understanding target:** Explain each implication in T1, including $`m(2\beta\delta_N)^2\to\infty`$ on the constructive side and the maximally mixed input's role in fixing maximum-input heat. Locate nonresonance precisely in the necessity argument.
-- **Dependencies and story role:** M14, M19, M24, and M27. Joins the two proof branches into the main result.
-- **Conceptual connection:** The same collective scale controls the survival of the obstruction and the availability of useful small-gap compression.
-- **Source pointers:** VA16 §2.3 supplies the erasure question; the equivalence is project-supplied in [T1](../science/theorem.md#t1-exact-attainability-threshold) and the [paired joint limit](../science/paired_bath.md#7-sufficiency-in-the-joint-limit).
+- **Understanding target:** Assemble the three implications in T1. Explain how a common drift can move the aligned frequency and why the centered sum decides the near-equal gap case off resonance. Recover the distance between ordered spectra by counting at each threshold. Trace how frequency control gives small spectral distance, while one-bit transitions and the rare-energy bound convert that distance to uniform heat.
+- **Dependencies and story role:** M10–M14, M15–M19, M22–M24 and M27. Joins the paired proof branches and replaces their pairing assumption with a test on all bounded frequency intervals.
+- **Conceptual connection:** The entropy decrease fixes a translation in energy. A bath can accommodate that translation if its surviving phase patterns are compatible with it. The physical cost depends on where the sorted ranks land.
+- **Source pointers:** VA16 §§2.3 and 4.1 supply the context. The [paired equivalence](../science/theorem.md#t1-exact-attainability-threshold), [two-qubit example](ANCHOR_BRIDGE.md#shared-drift), [bounded-gap criterion](../science/bounded_gaps.md) and [uniform heat proof](../science/bounded_gaps.md#enough-nearby-ranks-for-every-typical-input) are project-supplied.
 
 <a id="m29"></a>
 ### M29. Count occupied shells and match spectral ranks

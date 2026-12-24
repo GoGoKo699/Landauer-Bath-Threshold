@@ -2,19 +2,33 @@
 
 **How much variation between thermal bath qubits is needed to erase a memory reversibly?**
 
-A bath can grow without bound while its microscopic spectrum continues to impose an excess heat cost. This project determines when vanishing differences between bath-qubit gaps remove that obstruction.
+Two thermal baths can have the same total squared deviation from a nominal gap and opposite erasure limits. A common drift moves all gaps together. A spread among the qubits can make room for the memory's information at the Landauer cost.
 
-The bath contains $`N`$ pairs of independent thermal qubits. Each pair has gaps $`\Delta+\delta_N`$ and $`\Delta-\delta_N`$, with fixed $`\Delta>0`$ and $`\delta_N\to0`$. At a fixed positive temperature, a fixed $`d`$-level memory is reset by an arbitrary global unitary on the memory and the complete bath.
+## Which variations permit reversible erasure?
 
-## Main result
+Fix a $`d`$-level memory and inverse temperature $`\beta=1/(k_{\mathrm B}T)>0`$. The only apparatus is the memory and a prescribed bath of independent Gibbs qubits. One externally driven joint unitary must reset the memory. Heat is the energy gained by the complete bath.
 
-Away from the explicitly stated resonances $`\ln d/(\beta\Delta)\in\mathbb Z`$, erasure with vanishing error and heat approaching $`k_{\mathrm B}T\ln d`$ is possible exactly when
+Suppose the $`n`$ qubit gaps in thermal units $`x_j=\beta\Delta_j`$ approach the same positive value $`x_*`$ uniformly. Let $`\bar x_n`$ be their mean. Away from the resonances $`\ln d/x_*\in\mathbb Z`$, erasure with vanishing error and heat approaching $`k_{\mathrm B}T\ln d`$ is possible **exactly when**
 
 ```math
-\boxed{N\left(\frac{\delta_N}{\Delta}\right)^2\longrightarrow\infty.}
+\boxed{\sum_{j=1}^n (x_j-\bar x_n)^2\longrightarrow\infty.}
 ```
 
-Thus the collective scale $`\sqrt N\,\delta_N`$ determines attainability in this paired architecture. Here $`\beta=1/(k_{\mathrm B}T)`$, and $`N`$ counts pairs, not individual qubits.
+At resonance every such sequence works. For a bit with $`x_*=1`$, shifting every gap up by $`n^{-1/4}`$ leaves a heat penalty. Shifting half up and half down by the same amount permits reversible erasure.
+
+The [general theorem](science/bounded_gaps.md) covers arbitrary uniformly bounded nonnegative gaps, including zero gaps and baths without a common baseline. It tests which Fourier components of the thermally occupied energy distribution survive on bounded frequency intervals. A surviving component must be unchanged by the shift $`\ln d`$. Its frequency can move with bath size.
+
+**How to implement the reset.** Sort the bath by energy. For each bath state list every memory label consecutively. Map the first $`2^n`$ entries into the reset sector in bath energy order, then complete the permutation. Whenever the test passes, this one channel erases even reference-entangled inputs with vanishing half-diamond error, and its heat converges uniformly over inputs. Necessity already holds for the maximally mixed input under any allowed joint unitary.
+
+## The paired threshold
+
+Take $`N`$ pairs with physical gaps $`\Delta+\delta_N`$ and $`\Delta-\delta_N`$, fixed $`\Delta>0`$ and $`\delta_N\to0`$. Here $`n=2N`$, the centered sum is $`2N(\beta\delta_N)^2`$, and the nonresonant criterion reduces to
+
+```math
+N\left(\frac{\delta_N}{\Delta}\right)^2\longrightarrow\infty.
+```
+
+This architecture also permits an explicit construction using the two one-excitation states of each pair and a sharper calculation of the heat at finite positive collective detuning.
 
 | Local variation | Collective behavior | Consequence at nonresonance |
 |---|---|---|
@@ -22,7 +36,7 @@ Thus the collective scale $`\sqrt N\,\delta_N`$ determines attainability in this
 | $`\delta_N/\Delta\sim aN^{-1/2}`$, fixed $`a>0`$ | Finite collective detuning | A strictly positive excess heat persists. |
 | $`\delta_N/\Delta\ll N^{-1/2}`$ | Accumulated squared detuning vanishes | A strictly positive excess heat persists. |
 
-The [theorem](science/theorem.md) gives the exact quantifiers. Its converse applies to every allowed unitary, including coherent operations and protocols whose reset error vanishes arbitrarily slowly. Its construction resets arbitrary memory inputs, including reference-entangled inputs, and has a uniform heat upper bound. Above the threshold the limiting maximum-input heat is $`k_{\mathrm B}T\ln d`$.
+The [theorem](science/theorem.md) gives the exact quantifiers. Its nonresonant converse applies to every allowed unitary, including coherent operations and protocols whose reset error vanishes arbitrarily slowly. Its construction resets arbitrary memory inputs, including reference-entangled inputs, and has a uniform heat upper bound. Above the threshold the limiting maximum-input heat is $`k_{\mathrm B}T\ln d`$.
 
 ## Exact heat at the threshold scale
 
@@ -38,17 +52,17 @@ At the same finite positive $`c`$, the [accuracy–heat frontier](science/accura
 
 The optimal heat equals the entropy-decrease bound at discrete error targets. For a bit at $`\beta\Delta=\ln((1+\sqrt5)/2)`$, an error of about $`0.190983`$ attains that bound at heat $`0.205502\,k_{\mathrm B}T`$, although full reset at the same temperature and collective detuning has positive excess heat. [Frontier and resonance proof](science/accuracy_heat_frontier.md#when-the-entropy-decrease-heat-is-attainable)
 
-## What establishes the threshold
+## How the paired construction works
 
-**A spectral obstruction.** The unitary-invariant quantity $`\mathrm{Tr}\rho^{1+it}`$ detects residual spectral structure weighted by Gibbs probability. Combined with the exact Landauer identity and a dimension-independent continuity bound, it gives an explicit finite lower bound on excess heat. A bounded total squared detuning leaves a nonzero obstruction.
+**A spectral obstruction.** The unitary-invariant quantity $`\mathrm{Tr}\rho^{1+it}`$ detects residual spectral structure weighted by Gibbs probability. Combined with the exact Landauer identity and a dimension-independent continuity bound, it gives an explicit finite lower bound on excess heat. At nonresonance, bounded total squared detuning leaves a nonzero obstruction.
 
 **A matching compression.** Each pair's one-excitation sector is a virtual thermal qubit with gap $`2\delta_N`$. A positive fraction of the pairs occupy these sectors. A single block-diagonal permutation uses them to reset the memory. Its overflow completion moves displaced states to lower bath energy, controlling heat even on the small tail that is not reset.
 
-The [fixed-gap maximal-cooling asymptote and its resonances](references/RELATED_WORK.md), and thermal spectral rearrangement methods, are established prior work. The contribution here is the sharp collective threshold under shrinking local inhomogeneity, with a converse for arbitrary global unitaries and a matching joint-limit construction.
+The [fixed-gap maximal-cooling asymptote and its resonances](references/RELATED_WORK.md), and thermal spectral rearrangement methods, are established prior work. The results here turn spectral matching into a necessary and sufficient gap test, then quantify the cost of a mismatch for the paired bath.
 
 ## Dense energy differences can still be insufficient
 
-For $`\delta_N=\Delta N^{-\alpha}`$ with $`1/2<\alpha<1`$, available bath energy differences become dense on every fixed bounded interval: their spacing vanishes and their range diverges. Yet the excess heat remains positive. The distinction is between possible transitions and the thermally occupied spectral structure needed for reversible erasure. See the [physical interpretation](science/interpretation.md).
+For $`\delta_N=\Delta N^{-\alpha}`$ with $`1/2\lt\alpha\lt1`$, the spacing of available bath energy differences vanishes and their range diverges. Yet the excess heat remains positive off resonance. The distinction is between possible transitions and the thermally occupied spectral structure needed for reversible erasure. See the [physical interpretation](science/interpretation.md).
 
 ## Read the science
 
@@ -57,7 +71,8 @@ Start with the [scientific route](science/README.md) or go directly to the [mode
 | Question | Authoritative account |
 |---|---|
 | What apparatus and heat objective are allowed? | [Model and conventions](science/model.md) |
-| What is the precise necessary-and-sufficient result? | [Threshold theorem](science/theorem.md) |
+| Which independent qubit baths permit reversible erasure? | [Bounded gaps, moving resonances and complete proof](science/bounded_gaps.md) |
+| How does the paired threshold follow? | [Threshold theorem](science/theorem.md) |
 | What is the exact optimal heat at finite positive collective detuning? | [Critical heat theorem](science/critical_heat.md) |
 | How much heat is needed at an allowed channel error? | [Accuracy–heat frontier](science/accuracy_heat_frontier.md) |
 | Why does the obstruction cover every unitary? | [Spectral obstruction](science/spectral_obstruction.md) |
@@ -73,7 +88,7 @@ The [LLM reading guide](llms.txt) maps questions to these authoritative files.
 
 The educational anchor is **Sai Vinjanampathy and Janet Anders, _Quantum Thermodynamics_ (2016)**, using [arXiv:1508.06099v2](https://arxiv.org/abs/1508.06099v2). Selected sections introduce heat, work, erasure, side information, and quantum maps.
 
-Start with the [learning guide](learning/README.md). The [source-to-project bridge](learning/ANCHOR_BRIDGE.md) translates the review's conventions and develops the steps needed for this particular bath. The [30-milestone map](learning/MILESTONES.md) contains 14 background milestones and 16 following the contribution, from the spectral obstruction and complete compression to the threshold and the heat cost at a prescribed error. Exact statements and specialist proofs remain in `science/`.
+Start with the [learning guide](learning/README.md). The [source-to-project bridge](learning/ANCHOR_BRIDGE.md) translates the review's conventions and develops the steps needed for this particular bath. The [30-milestone map](learning/MILESTONES.md) contains 14 background milestones and 16 following the contribution, covering spectral obstructions, complete compression, the general gap criterion and the paired heat cost at prescribed error. Exact statements and specialist proofs remain in `science/`.
 
 ## Reproduce the finite checks
 
@@ -93,9 +108,9 @@ On Windows, activate with `.venv\Scripts\Activate.ps1`. The [verification guide]
 
 ## Scope
 
-The matching threshold concerns a paired, noninteracting bath at fixed positive temperature, with fixed memory dimension and baseline gap. The necessity statement excludes the stated resonances. A broader converse covers bounded squared perturbations of product baths; sufficiency for arbitrary unpaired spectra is not asserted.
+The general criterion assumes a product bath of qubits with uniformly bounded gaps, fixed positive temperature and fixed memory dimension. The centered sum rule uses uniform convergence to a common positive gap. The exact heat and error curves use the paired architecture at finite positive collective detuning.
 
-Predetermined global driving is allowed. There is no additional entropy sink, catalyst, refreshed reservoir or measurement record. Circuit complexity, locality and operation time are separate resources. The exact crossover curve concerns the positive finite collective-detuning limit. The finite-bath certificates apply at their stated nonasymptotic parameters.
+Predetermined global driving is allowed. There is no additional entropy sink, catalyst, refreshed reservoir or measurement record. Circuit complexity, locality and operation time are separate resources. The finite-bath certificates apply at their stated nonasymptotic parameters.
 
 ## Purpose and contact
 

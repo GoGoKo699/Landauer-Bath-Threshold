@@ -11,9 +11,10 @@ This page treats the vanishing-error endpoint. The [accuracy–heat frontier](ac
 Use the paired bath and single joint unitary of the [model](model.md). The memory dimension $`d\ge2`$, baseline gap $`\Delta>0`$ and inverse temperature $`\beta>0`$ are fixed. Write
 
 ```math
-a_N=\delta_N/\Delta,\qquad c_N=Na_N^2\longrightarrow c\in(0,\infty),
-\qquad \alpha=\beta\Delta,\qquad
-p=(1+e^\alpha)^{-1},\qquad \sigma^2=2p(1-p)c.
+\begin{aligned}
+a_N&=\delta_N/\Delta,\qquad c_N=Na_N^2\longrightarrow c\in(0,\infty),\\
+\alpha&=\beta\Delta,\qquad p=(1+e^\alpha)^{-1},\qquad \sigma^2=2p(1-p)c.
+\end{aligned}
 ```
 
 Let $`\Phi`$ be the standard normal cumulative distribution function and define

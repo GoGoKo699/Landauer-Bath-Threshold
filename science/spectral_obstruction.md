@@ -188,7 +188,7 @@ Thus $`|F_t(\tau_B)|`$ is the magnitude of the equilibrium characteristic functi
 
 ## 4. Evaluation for the paired bath
 
-Adopt the notation of the [model](model.md). There are $`N`$ pairs with gaps $`\Delta+\delta_N`$ and $`\Delta-\delta_N`$, where $`\Delta>0`$ and $`\beta>0`$ are fixed, $`0<\delta_N<\Delta`$, and $`\delta_N\to0`$.
+Adopt the notation of the [model](model.md). There are $`N`$ pairs with gaps $`\Delta+\delta_N`$ and $`\Delta-\delta_N`$, where $`\Delta>0`$ and $`\beta>0`$ are fixed, $`0\lt \delta_N\lt \Delta`$, and $`\delta_N\to0`$.
 
 Set
 
@@ -245,7 +245,7 @@ v=p(1-p),\qquad
 c_N=N\left(\frac{\delta_N}{\Delta}\right)^2.
 ```
 
-If $`c_N\to c<\infty`$, then
+If $`c_N\to c\lt \infty`$, then
 
 ```math
 A_N\longrightarrow e^{-8\pi^2vc}.
@@ -276,7 +276,7 @@ The factor $`\kappa`$ is nonzero exactly when
 \frac{\ln d}{\beta\Delta}\notin\mathbb Z.
 ```
 
-This is the nonresonance condition in the main theorem. If only $`C=\limsup c_N<\infty`$ is known, the same lower bound holds with $`c`$ replaced by $`C`$. If $`c_N`$ fails to diverge, it has a bounded subsequence and then a subsequence converging to some finite $`c`$. The positive floor on that subsequence rules out convergence of the heat to $`\beta^{-1}\ln d`$.
+This is the nonresonance condition in the main theorem. If only $`C=\limsup c_N\lt \infty`$ is known, the same lower bound holds with $`c`$ replaced by $`C`$. If $`c_N`$ fails to diverge, it has a bounded subsequence and then a subsequence converging to some finite $`c`$. The positive floor on that subsequence rules out convergence of the heat to $`\beta^{-1}\ln d`$.
 
 The worst-input heat is at least the heat for $`I_d/d`$. Moreover, the half-diamond distance from the pure replacement channel bounds the target error for this particular input. Thus the same necessity applies to the universal-reset formulation of the [threshold theorem](theorem.md).
 
@@ -320,7 +320,7 @@ A bounded total squared detuning therefore preserves a positive nonresonant asym
 A_N\ge e^{-4\pi^2c_N}.
 ```
 
-The sharper paired limit above retains the equilibrium variance $`v`$. This extension is a converse only. The constructive sufficiency argument in [paired_bath.md](paired_bath.md) uses the paired spectrum and does not establish a threshold for arbitrary disorder.
+The sharper paired limit above retains the equilibrium variance $`v`$. This finite bound uses a single frequency. The [general gap criterion](bounded_gaps.md) tracks frequencies that can move with bath size and proves matching sufficiency by sorting. The [virtual-qubit construction](paired_bath.md) uses the additional structure of the paired spectrum.
 
 ## Relation to earlier finite-bath results
 

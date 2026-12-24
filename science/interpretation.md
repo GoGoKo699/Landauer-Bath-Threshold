@@ -40,11 +40,11 @@ For $`\delta_N=\Delta N^{-\alpha}`$, the result has a simple classification:
 
 | Exponent | Collective scale | Vanishing-error heat |
 |---|---|---|
-| $`0<\alpha<1/2`$ | $`N(\delta_N/\Delta)^2\to\infty`$ | Landauer heat is attainable. |
+| $`0\lt \alpha\lt 1/2`$ | $`N(\delta_N/\Delta)^2\to\infty`$ | Landauer heat is attainable. |
 | $`\alpha=1/2`$ | Finite nonzero collective scale | A positive excess remains at nonresonance. |
 | $`\alpha>1/2`$ | Collective scale tends to zero | A positive excess remains at nonresonance. |
 
-The interval $`1/2<\alpha<1`$ is especially informative. There are energy differences spaced by $`2\delta_N`$ over a range $`2N\delta_N`$, so the set of available differences becomes dense on every fixed bounded interval. This counts possible transitions. It does not require those transitions to carry enough Gibbs probability to implement reversible erasure. The all-unitary heat bound shows that they do not suffice in this regime.
+The interval $`1/2\lt \alpha\lt 1`$ is especially informative. There are energy differences spaced by $`2\delta_N`$ over a range $`2N\delta_N`$, so the set of available differences becomes dense on every fixed bounded interval. This counts possible transitions. It does not require those transitions to carry enough Gibbs probability to implement reversible erasure. At nonresonance the all-unitary bound rules out reversible reset in this regime.
 
 This is compatible with the broader role of thermal spectral structure in [T23]. The quantitative distinction here is between the total virtual bandwidth, proportional to $`N\delta_N`$, and the thermally relevant fluctuation scale, proportional to $`\sqrt N\,\delta_N`$.
 
@@ -54,7 +54,7 @@ The achievable protocol erases the entire input channel. It does not rely on kno
 
 The theorem identifies which prescribed baths permit that task in principle. Implementing the permutation may require extensive control. A local or finite-time architecture would add a separate restriction; the present proof does not turn the information-theoretic construction into an efficient cooling circuit.
 
-The resonance condition is also part of the result. At excluded values the particular spectral mismatch vanishes, and the necessity statement is not available. The finite bound remains true there but may give no excess beyond the ordinary Landauer inequality.
+When every gap approaches the same resonant value, the [general criterion](bounded_gaps.md#what-changes-when-all-gaps-approach-one-value) shows that sorting reaches Landauer heat. At any limiting gap, shared drift shifts the frequency of aligned phases. Variation across the qubits weakens that alignment. This is why the centered sum controls attainability away from resonance.
 
 At finite positive collective detuning, the [exact heat curve](critical_heat.md) follows from how state counts increase across adjacent excitation shells. In the limit, an initial energy offset $`u`$ in its shell must move to the offset $`T(u)`$ at which the cumulative count increases by the memory dimension. The reset sector then accommodates all the original memory labels. The optimal heat averages that displacement over thermally occupied input configurations. At resonance, the required factor in the count is reached by shifting exactly an integer number of shells. Off resonance, the induced energy-phase distribution differs from the original Gibbs phase distribution, and their relative entropy equals the excess heat.
 

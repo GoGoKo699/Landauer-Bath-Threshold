@@ -4,18 +4,19 @@
 
 For an entry through thermodynamic concepts and the selected Vinjanampathy–Anders review, use the [learning guide](../learning/README.md), [source bridge](../learning/ANCHOR_BRIDGE.md), and [30-milestone map](../learning/MILESTONES.md). The route below leads directly through the authoritative scientific account.
 
-This project asks when a bath made of increasingly similar thermal qubits can erase a memory reversibly. The threshold identifies the collective detuning scale for Landauer attainability. At finite positive collective detuning, the heat frontier gives the exact cost as a function of the allowed half-diamond error.
+The [general gap criterion](bounded_gaps.md) classifies reversible reset for any sequence of independent Gibbs qubits with uniformly bounded gaps. When all gaps approach one positive value, the centered spread and the resonance of that limiting gap determine attainability. The paired threshold gives an alternative proof and a virtual-qubit implementation in that architecture. At finite positive collective detuning, the heat frontier gives the exact cost as a function of the allowed half-diamond error.
 
 ## Connected reading route
 
 1. [Model and conventions](model.md) defines the apparatus, heat, population error, half-diamond error and fixed parameters.
-2. [Threshold theorem](theorem.md) states the exact equivalence and the finite certificates used in its proof.
-3. [Spectral obstruction](spectral_obstruction.md) derives a bound that applies to every global unitary.
-4. [Small-gap compression](compression.md) constructs a complete permutation, including its heat-controlled overflow, and proves the uniform joint limit.
-5. [Paired bath](paired_bath.md) embeds the compression into the thermally occupied one-excitation sectors without measurement or auxiliary memory.
-6. [Critical heat](critical_heat.md) gives the sharp heat curve, a matching sorter, and a converse for arbitrary vanishing error.
-7. [Accuracy–heat frontier](accuracy_heat_frontier.md) uses the same counts to attain the worst-input heat for each allowed channel error and identifies the reversible partial-reset points.
-8. [Physical interpretation](interpretation.md) explains why formal spectral density and thermodynamic reversibility are different requirements.
+2. [Arbitrary bounded gaps](bounded_gaps.md) derives the general test, proves when sorting attains it and distinguishes shared drift from variation across a bath.
+3. [Threshold theorem](theorem.md) states the exact equivalence and the finite certificates used in its proof.
+4. [Spectral obstruction](spectral_obstruction.md) derives a bound that applies to every global unitary.
+5. [Small-gap compression](compression.md) constructs a complete permutation, including its heat-controlled overflow, and proves the uniform joint limit.
+6. [Paired bath](paired_bath.md) embeds the compression into the thermally occupied one-excitation sectors without measurement or auxiliary memory.
+7. [Critical heat](critical_heat.md) gives the sharp heat curve, a matching sorter, and a converse for arbitrary vanishing error.
+8. [Accuracy–heat frontier](accuracy_heat_frontier.md) uses the same counts to attain the worst-input heat for each allowed channel error and identifies the reversible partial-reset points.
+9. [Physical interpretation](interpretation.md) explains why formal spectral density and thermodynamic reversibility are different requirements.
 
 Each proof has one authoritative home. The theorem page collects its consequences without replacing the detailed arguments.
 
@@ -23,6 +24,7 @@ Each proof has one authoritative home. The theorem page collects its consequence
 
 | Claim | Main input | Authoritative proof |
 |---|---|---|
+| General gap criterion and centered spread | Ordered spectra, Fourier bounds, counting across one-bit transitions and uniform heat control | [Bounded gaps](bounded_gaps.md) |
 | Finite all-unitary heat obstruction S1 | Unitary spectral invariance, eigenvalue trace-norm inequality, exact Landauer identity, Pinsker | [Spectral obstruction](spectral_obstruction.md) |
 | Finite complete-channel compression C1 | Cumulative binomial dimensions and a completed basis permutation | [Compression](compression.md) |
 | Uniform small-gap attainability | Exact thermal log-odds and a moderate-deviation cutoff | [Compression](compression.md) |
