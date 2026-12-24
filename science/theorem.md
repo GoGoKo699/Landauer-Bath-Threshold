@@ -2,11 +2,13 @@
 
 [Home](../README.md) · [Model](model.md) · [Scientific route](README.md)
 
+For independent qubits without a pairing, including the case of vanishing or zero gaps, see the [general criterion](bounded_gaps.md).
+
 The statements below use the fixed parameters and complete resource boundary in the [model](model.md). The bath has $`N`$ pairs, so $`2N`$ physical qubits. All logarithms are natural.
 
 ## T1. Exact attainability threshold
 
-Fix $`d\ge2`$, $`0<\beta<\infty`$ and $`\Delta>0`$, and let $`0<\delta_N<\Delta`$ tend to zero. Assume
+Fix $`d\ge2`$, $`0\lt \beta\lt \infty`$ and $`\Delta>0`$, and let $`0\lt \delta_N\lt \Delta`$ tend to zero. Assume
 
 ```math
 \frac{\ln d}{\beta\Delta}\notin\mathbb Z.
@@ -61,7 +63,7 @@ For every allowed unitary,
 
 This is a lower bound, not a formula for the optimal finite-bath heat. It applies to arbitrary coherent unitaries and does not assume the fastest or strongest possible cooling.
 
-For $`p=(1+e^{\beta\Delta})^{-1}`$, if $`c_N\to c<\infty`$ and $`\epsilon_N\to0`$, then
+For $`p=(1+e^{\beta\Delta})^{-1}`$, if $`c_N\to c\lt \infty`$ and $`\epsilon_N\to0`$, then
 
 ```math
 \boxed{
@@ -72,7 +74,7 @@ For $`p=(1+e^{\beta\Delta})^{-1}`$, if $`c_N\to c<\infty`$ and $`\epsilon_N\to0`
 
 The strict inequality uses nonresonance. In particular, the scale $`\delta_N\asymp\Delta/\sqrt N`$ still has a positive obstruction for any fixed finite asymptotic coefficient. The bound can be small, and no claim of tightness is made.
 
-More generally, the same [spectral proof](spectral_obstruction.md) yields an obstruction for product baths with individually vanishing detunings and bounded total squared detuning. A matching construction is established here for the paired architecture only.
+More generally, the same [spectral proof](spectral_obstruction.md) yields an obstruction for product baths with individually vanishing detunings and bounded total squared detuning. The [centered-spread criterion](bounded_gaps.md#what-changes-when-all-gaps-approach-one-value) gives a matching condition for unpaired qubits, allowing the mean gap to move.
 
 ## C1. A finite compression certificate
 
@@ -129,16 +131,16 @@ Since $`a_N\to2p(1-p)>0`$, this choice is linear in $`N`$. The [uniform small-ga
 
 ## A dense-gap regime that still has excess heat
 
-Choose $`\delta_N=\Delta N^{-\alpha}`$ for sufficiently large $`N`$. For $`1/2<\alpha<1`$, the excitation configurations inside the all-active sector have energy differences on the grid
+Choose $`\delta_N=\Delta N^{-\alpha}`$ for sufficiently large $`N`$. For $`1/2\lt \alpha\lt 1`$, the excitation configurations inside the all-active sector have energy differences on the grid
 
 ```math
 0,\;2\delta_N,\;4\delta_N,\;\ldots,\;2N\delta_N.
 ```
 
-Its spacing tends to zero and its bandwidth tends to infinity, so available positive energy differences approximate every fixed bounded interval. Yet $`c_N=N^{1-2\alpha}\to0`$, and S1 gives a strictly positive excess for every vanishing-error protocol. This statement concerns energy differences, not a finite density of thermally occupied states in every such interval. The [physical interpretation](interpretation.md) explains the distinction.
+Its spacing tends to zero and its bandwidth tends to infinity, so available positive energy differences approximate every fixed bounded interval. Yet $`c_N=N^{1-2\alpha}\to0`$, and at nonresonance S1 gives a strictly positive excess for every vanishing-error protocol. This statement concerns energy differences, not a finite density of thermally occupied states in every such interval. The [physical interpretation](interpretation.md) explains the distinction.
 
 ## Attribution and scope
 
 The Landauer identity, finite-bath cooling by spectral rearrangement, virtual-qubit methods and fixed-gap obstructions are established ingredients. The [comparison](../references/RELATED_WORK.md) identifies their sources. The additional theorem here is the collective shrinking-inhomogeneity threshold, with a uniform all-unitary converse and a construction in the stated resource model.
 
-The threshold determines attainability in the limit. The [critical heat theorem](critical_heat.md) determines the exact optimal asymptotic heat at finite positive collective detuning for the paired bath. The results concern globally driven unitaries. Sufficiency for arbitrary unpaired baths, interacting reservoirs and efficient control synthesis remain separate questions.
+The threshold determines attainability in the limit. The [critical heat theorem](critical_heat.md) determines the exact optimal asymptotic heat at finite positive collective detuning for the paired bath. The results concern globally driven unitaries. The [bounded-gap theorem](bounded_gaps.md) provides a distinct sorting construction for unpaired product baths. Interacting reservoirs and efficient control synthesis remain separate questions.

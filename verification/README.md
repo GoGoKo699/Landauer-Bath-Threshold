@@ -45,6 +45,18 @@ The seed is `20261028`; additional finite tests use their explicitly recorded fi
 
 The implementation is split by role: [spectral.py](../src/landauer_bath/spectral.py), [compression.py](../src/landauer_bath/compression.py), and [optimization.py](../src/landauer_bath/optimization.py). The tests are in [test_scientific_checks.py](../tests/test_scientific_checks.py); [run_checks.py](../scripts/run_checks.py) generates the committed tables and figures.
 
+## Bounded-gap baths
+
+Run the [bounded-gap tests](../tests/test_bounded_gaps.py) alone with
+
+```bash
+python -m unittest discover -s tests -p test_bounded_gaps.py -v
+```
+
+For one bit and dimensionless gaps $`\ln2,\ln3`$, the Gibbs spectrum is $`(6,3,2,1)/12`$. Enumeration of all $`8!`$ labelled assignments, sorted matching and integration of the counts above common probability thresholds give the same distance $`7/12`$. For three memory levels and bath gaps $`\ln2,\ln3,\ln3,\ln5`$, the last two methods give $`49/72`$. Both values are sums of absolute differences with no factor of one half.
+
+The tests also enumerate one-bit crossings on five small cubes, including repeated and zero gaps. They check the integral bounds by exact step-function sums, compare the equilibrium phase product with a full basis sum and test a shifted peak at two bath sizes. A three-level example checks the displacement identity and density-ratio bound when the last memory group straddles the end of the reset sector. The [general theorem](../science/bounded_gaps.md) proves the frequency and heat limits independently of these finite cases.
+
 ## Critical-window heat
 
 Run the [numerical check](../scripts/check_critical_heat.py) for the [critical-window theorem](../science/critical_heat.md) from the repository root.
@@ -132,4 +144,4 @@ At the largest tabulated point, $`N=10^{12}`$, the main construction gives the e
 
 The large-bath calculations never enumerate their Hilbert spaces. Rank-expansion acceptance uses exact Python integer arithmetic. Gibbs occupations, binomial-tail evaluations, heat bounds, and concentration bounds use floating-point arithmetic. Positive analytic probability bounds are kept positive on underflow, with logarithmic values recorded where needed; none is presented as an exact zero error. This is not an interval-arithmetic verification of the transcendental factors.
 
-The analytical arguments cover arbitrary bath size, all permitted unitaries, and all memory/reference inputs within the stated assumptions. The numerical checks cover the listed cases. The critical-window quadrature uses finite Gaussian and shell truncations, and the reported agreement is a floating-point diagnostic. Efficient gate synthesis, operation time, and generic-disorder sufficiency lie outside the verification scope.
+The analytical arguments cover arbitrary bath size, all permitted unitaries, and all memory/reference inputs within the stated assumptions. The numerical checks cover the listed cases. The critical-window quadrature uses finite Gaussian and shell truncations, and the reported agreement is a floating-point diagnostic. Efficient gate synthesis and operation time lie outside the verification scope.

@@ -1,4 +1,4 @@
-# From quantum thermodynamics to the paired-bath threshold
+# From quantum thermodynamics to reversible erasure
 
 [Learning guide](README.md) · [Milestones](MILESTONES.md) · [Model](../science/model.md) · [Threshold theorem](../science/theorem.md) · [Critical heat](../science/critical_heat.md)
 
@@ -20,7 +20,7 @@ The review supplies the thermodynamic and channel language. The additional steps
 
 Within Section 4.1, the relevant sequence is the definition of a completely positive trace-preserving map, its unitary dilation, and the entropy inequalities. The general master-equation discussion provides broader context; the present argument works directly with one finite unitary and does not require a Markovian approximation.
 
-The project-specific route begins with the [spectral converse, M15–M19](MILESTONES.md#m15), the [compression construction, M20–M24](MILESTONES.md#m20), and the [physical paired-bath implementation, M25–M27](MILESTONES.md#m25). It then combines them into the [threshold, M28](MILESTONES.md#m28) and derives the [exact critical heat, M29–M30](MILESTONES.md#m29).
+The project-specific route begins with the [spectral converse, M15–M19](MILESTONES.md#m15), the [compression construction, M20–M24](MILESTONES.md#m20), and the [physical paired-bath implementation, M25–M27](MILESTONES.md#m25). It then connects the paired threshold to [arbitrary bounded gaps, M28](MILESTONES.md#m28) and derives the [exact critical heat, M29–M30](MILESTONES.md#m29).
 
 <a id="conventions"></a>
 ## 2. Translate the conventions before calculating
@@ -219,7 +219,7 @@ Independent qubits contribute multiplicatively. For the paired bath and
 
 ```math
 p=\frac1{1+e^{\beta\Delta}},\qquad
-c_N=N(\delta_N/\Delta)^2\to c<\infty,
+c_N=N(\delta_N/\Delta)^2\to c\lt \infty,
 ```
 
 the product tends to
@@ -510,6 +510,26 @@ Conversely, at nonresonance, any bounded subsequence of $`c_N`$ retains a positi
 The bath architecture, fixed $`d`$, $`\beta`$, and $`\Delta`$, global driving, and absence of additional entropy sinks are part of that statement. The necessary direction applies at nonresonance. The constructive direction uses the paired spectrum.
 
 The bath can have increasingly dense energy differences while retaining the spectral obstruction. The available virtual bandwidth scales as $`N\delta_N`$, while the occupied fluctuation scale is $`\sqrt N\,\delta_N`$. The [physical interpretation](../science/interpretation.md), [finite verification guide](../verification/README.md), and [M28](MILESTONES.md#m28) connect this distinction to the threshold.
+
+<a id="shared-drift"></a>
+### Shared drift and variation across the bath
+
+VA16 §2.3 identifies the entropy lost by a mixed bit. In thermal units the desired heat is $`s=\ln2`$. The unitary description of VA16 §4.1 adds a constraint. A joint unitary keeps the eigenvalue list, while reversible erasure would put the memory near its pure target and the bath close to its original state.
+
+Consider the gaps $`\ln2`$ and $`\ln3`$. Their qubits have ground-to-excited population ratios 2 and 3. Multiplication gives the bath weights $`(6,3,2,1)/12`$. At common denominator 24, the two sorted joint lists have numerators
+
+```math
+\begin{aligned}
+\text{mixed input}&:\ (6,6,3,3,2,2,1,1),\\
+\text{ideal product}&:\ (12,6,4,2,0,0,0,0).
+\end{aligned}
+```
+
+The absolute differences sum to $`14/24=7/12`$. The [exact small-bath check](../verification/README.md#bounded-gap-baths) recovers this number independently by counting entries above each threshold. The [general proof](../science/bounded_gaps.md#a-distance-between-spectra) uses that count to handle every bath size.
+
+In a larger bath, dividing the weights by two shifts their negative logarithms by $`s`$. A periodic pattern in the Gibbs-weighted energies is unchanged by that translation only if its phase changes by an integer number of turns. If a gap shifts from one to $`1+n^{-1/4}`$ in **every** qubit, measure the pattern at frequency $`2\pi/(1+n^{-1/4})`$. All thermal phases still align, and the shift by $`s`$ remains incompatible with them. Holding the frequency at $`2\pi`$ would hide this effect.
+
+If instead half the gaps move up and half down, their mean stays one and their squared deviations sum to $`\sqrt n`$. The [centered-spread result](../science/bounded_gaps.md#what-changes-when-all-gaps-approach-one-value) shows that this spread removes the obstruction. Sorting still needs an energy check. Many close eigenvalues could coexist with a costly rare event. The [one-bit edge count](../science/bounded_gaps.md#enough-nearby-ranks-for-every-typical-input) bounds typical displacements, and the [second-moment argument](../science/bounded_gaps.md#controlling-rare-energies-even-with-small-gaps) controls the rest.
 
 <a id="critical-heat-example"></a>
 ## 9. Calculate the minimum heat at finite positive detuning

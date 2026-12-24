@@ -1,12 +1,15 @@
 # A Collective Threshold for Landauer Erasure
 
-This repository determines when shrinking inhomogeneity in a prescribed paired
-thermal-qubit bath permits a universal memory-reset channel at Landauer heat,
-and gives the exact limiting heat at finite positive collective detuning.
+This repository characterizes Landauer attainability for arbitrary bounded
+gaps in independent thermal qubits. For a prescribed paired bath it also gives
+the exact limiting heat at finite positive collective detuning.
 
 Canonical science:
 - science/model.md: apparatus, fixed parameters, heat/work boundary, population
   error, half-diamond convention, exact Landauer identity and nonresonance.
+- science/bounded_gaps.md: arbitrary rows of nonnegative, uniformly bounded
+  qubit gaps. Complete equivalence, centered spread, moving resonances,
+  spectral translation identity, rank growth and rare-energy estimates.
 - science/theorem.md: T1 equivalence, finite spectral bound S1, compression C1,
   paired realization P1 and dense-energy-difference consequence.
 - science/critical_heat.md: exact positive-window heat formula, Gaussian shell
@@ -30,7 +33,7 @@ Learning route:
 - learning/README.md: entry points and the relation between source,
   project-defined understanding targets, and specialist proofs.
 - learning/ANCHOR_BRIDGE.md: source/version, notation and assumptions,
-  a worked example, and the bridge to the actual paired-bath theorem.
+  worked examples, paired threshold, and moving-frequency test.
 - learning/MILESTONES.md: the common map M01–M30, with 14 background
   milestones and 16 narrative milestones, dependencies and source pointers.
 - Primary references remain proof dependencies and scholarly attribution;
@@ -42,6 +45,8 @@ Attribution and verification:
 - references/LITERATURE.md: primary-source identities and used locations.
 - verification/README.md: reproducible commands, output meanings and limits.
 - verification/CLAIMS.md: each central statement and its proof/check evidence.
+- tests/test_bounded_gaps.py: exact spectrum matching and edge counts,
+  frequency checks, finite displacement and tail-moment checks.
 - scripts/run_checks.py: deterministic finite numerical reproduction.
 - scripts/check_critical_heat.py: critical curve and finite spectral sorting.
 - scripts/check_accuracy_heat.py: fixed-error curve, exact finite rank check
@@ -50,7 +55,13 @@ Attribution and verification:
 - provenance/README.md: source roles and AI-assistance disclosure.
 
 Essential distinctions:
-- N counts pairs; the bath contains 2N physical qubits.
+- For the general theorem n counts physical qubits. The supremum of the
+  phase mismatch over each fixed bounded frequency interval must vanish.
+  Testing one fixed frequency at a time can miss a moving obstruction.
+- If all dimensionless gaps approach the same positive x uniformly, the sum
+  of squared deviations from their row mean must diverge unless ln(d)/x is
+  integral. At resonance all such rows permit reversible erasure.
+- For the paired results N counts pairs, giving n = 2N physical qubits.
 - d, beta, and Delta are fixed; beta > 0 and 0 < delta_N < Delta, with
   delta_N tending to zero.
 - The collective variable is c_N=N(delta_N/Delta)^2.
@@ -71,15 +82,15 @@ Essential distinctions:
   associated displacement are integer shell spacings.
 - The all-unitary converse does not imply an efficient circuit. Finite checks
   do not establish the asymptotic or universal quantifiers on their own.
-- The general unpaired extension is a converse only.
+- The general criterion gives no exact off-threshold heat curve for arbitrary rows.
 - Fixed-gap resonance laws and finite-bath optimizers are prior work.
 
 Reading intentions:
 - For a conceptual introduction: learning/README, ANCHOR_BRIDGE, then the
   milestones and their linked canonical scientific sections.
-- For the main results: model, theorem, critical_heat and
+- For the main results: model, bounded_gaps, theorem, critical_heat and
   accuracy_heat_frontier. Follow each page’s links to its proof ingredients.
-- For implementation: compression, paired_bath, then verification.
+- For implementation: bounded_gaps, compression, paired_bath, then verification.
 - For significance or priority: interpretation and RELATED_WORK together.
 - For a numerical plot: inspect its generating code and table, and retain
   the distinction between a bound, a construction and an optimized value.

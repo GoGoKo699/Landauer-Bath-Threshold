@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Theorem](../science/theorem.md) · [Source guide](LITERATURE.md) · [BibTeX](references.bib)
 
-The question here is whether a **prescribed sequence of thermal baths** permits erasure at asymptotically reversible heat cost. The bath contains $`N`$ pairs with gaps $`\Delta\pm\delta_N`$, where $`\delta_N\to0`$. For a fixed maximally mixed $`d`$-level memory and a nonresonant baseline, the [threshold theorem](../science/theorem.md#t1-exact-attainability-threshold) identifies the necessary and sufficient condition
+The question here is whether a **prescribed sequence of thermal baths** permits erasure at asymptotically reversible heat cost. For [arbitrary bounded gaps](../science/bounded_gaps.md), a compact-frequency criterion decides attainability for independent thermal qubits. The more specialized bath contains $`N`$ pairs with gaps $`\Delta\pm\delta_N`$, where $`\delta_N\to0`$. For a fixed maximally mixed $`d`$-level memory and a nonresonant baseline, the [threshold theorem](../science/theorem.md#t1-exact-attainability-threshold) identifies the necessary and sufficient condition
 
 ```math
 N(\delta_N/\Delta)^2\longrightarrow\infty.
@@ -54,7 +54,7 @@ Taranto and coauthors develop energy-gap variety, control complexity, and explic
 
 with the negligible-weight qualification discussed there. The end of D4 expressly distinguishes arbitrary near-perfect protocols. [T23](LITERATURE.md#t23)
 
-This repository does not claim to discover spectral sensitivity or to refute that analysis. It supplies an explicit stability scale and a converse independent of the finite optimizer. The paired construction also explains why the thermally populated detuning width matters: dense or finely spaced formal gaps alone do not establish attainability for an arbitrary prescribed bath. A useful example is $`\delta_N=\Delta N^{-\alpha}`$ with $`1/2<\alpha<1`$: many-body gap spacing shrinks and the total detuning bandwidth grows, while the nonresonant heat floor persists.
+This repository does not claim to discover spectral sensitivity or to refute that analysis. It supplies an explicit stability scale and a converse independent of the finite optimizer. The paired construction also explains why the thermally populated detuning width matters: dense or finely spaced formal gaps alone do not establish attainability for an arbitrary prescribed bath. A useful example is $`\delta_N=\Delta N^{-\alpha}`$ with $`1/2\lt \alpha\lt 1`$: many-body gap spacing shrinks and the total detuning bandwidth grows, while the nonresonant heat floor persists.
 
 ### [T25]: optimized collision schedules use different controls
 
@@ -75,8 +75,16 @@ An inverse-size lower bound can vanish even for a particular bath family whose a
 | [X25](LITERATURE.md#x25) | Cooling with nonidentical thermal qubits; energetic criteria, reducibility, and perfect-matching descriptions of cooling operations. Appendix H includes cost optimization; Appendix I2 discusses lifting median degeneracies by small gap noise. | The threshold concerns vanishing error **and** vanishing excess heat for a prescribed shrinking-detuning sequence. It is not a statement about the cardinality of swappable sets or finite circuit optimization. |
 | [N26](LITERATURE.md#n26) | Comparison of coarse-grained classical-bit and qubit erasure under finite control, energy, and interaction resources; the explicit model includes a work system and energy-conserving interactions. | The present theorem fixes a finite-dimensional memory and varies the spectral structure of one initially thermal bath under arbitrary joint driving. It makes no classical-versus-quantum implementation comparison. |
 
+## Bounded product baths
+
+The [general criterion](../science/bounded_gaps.md) uses the same equilibrium spectral information as the paired converse. The magnitude of $`\mathrm{Tr}\,\tau_B^{1+it}`$ equals that of the bath energy characteristic function in thermal units. The converse follows from the [entropy balance](LITERATURE.md#rw14), [Pinsker inequality](LITERATURE.md#pinsker) and [ordered spectral variation](LITERATURE.md#mirsky60). A fixed test frequency can miss the effect of a rigidly drifting bath.
+
+The sufficiency argument concerns arbitrary rows of known, uniformly bounded qubit gaps. The proof expresses the distance between ordered spectra through an exponentially smoothed energy count, uses Hölder and Plancherel to control its translation, and bounds the energy cost of rank sorting using one-bit transitions and [concentration](LITERATURE.md#hoeffding63). These steps supply both a criterion in the individual gaps and control of the heat carried by rare configurations.
+
+The sorting rule itself follows [MMO16](LITERATURE.md#mmo16). The necessity result for maximal cooling in [T23](LITERATURE.md#t23) concerns ordered machine eigenvalues. Here the converse allows any rate of approach to reset, and the constructive direction gives one channel for every input. [X25](LITERATURE.md#x25) studies finite nonidentical thermal qubits and the cost of implementing cooling swaps. The present question is which prescribed sequences achieve vanishing excess heat under unrestricted driving. The equal-spin resonance in [AHJM11](LITERATURE.md#ahjm11) is recovered in the bit case.
+
 ## Boundaries of the result
 
-The matching necessity and sufficiency theorem is for the paired bath, fixed $`d,\beta,\Delta`$, individually vanishing detunings, and the stated nonresonance condition. The converse extends to more general product baths with bounded total squared detuning; a matching generic-disorder construction is not established. The exact heat curve applies at finite positive collective detuning. Gate complexity, locality requirements and the effect of catalysts, extra entropy sinks and interactions remain separate questions.
+The general criterion fixes memory dimension and positive temperature and assumes noninteracting Gibbs qubits with a uniform upper gap bound. The centered sum rule also requires all gaps to approach one positive value uniformly. The exact heat curve at finite positive collective detuning uses the paired spectrum. Gate complexity, locality requirements, catalysts, extra entropy sinks and interacting reservoirs remain separate questions.
 
-This comparison records the specific primary results checked in the [source guide](LITERATURE.md), including recent versions available on 28 October 2026. It is not a claim that every conceivable neighboring formulation has been exhausted.
+The [source guide](LITERATURE.md) records the source versions and proof dependencies. This comparison covers the stated results and leaves priority beyond the inspected literature open.
