@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '206803d737ba80e84ec87a0129d9082695fb10c0'
+      CAPTURE_REVISION: '3037866f421edbfd93f51ec40456f8ea1a823a2c'
       PROOF_PAGE: 'science/bounded_gaps.md'
     steps:
       - name: Check out validation helper source
