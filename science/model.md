@@ -10,6 +10,8 @@ We first specify a paired bath that approaches the identical-spin architecture, 
 
 The literature and the distinction from existing fixed-gap and finite-machine results are discussed in [Related work](../references/RELATED_WORK.md). Citation identifiers refer to the [source register](../references/LITERATURE.md).
 
+The [growing-memory theorem](growing_memory.md) separately varies the memory size. It keeps this unitary and heat convention but uses $`n`$ identical bath qubits with $`\beta\Delta=\ln2`$, $`\lfloor c\sqrt n\rfloor`$ memory qubits and half-diamond error at most $`n^{-2}`$. The fixed parameters below apply to the original threshold problem.
+
 ## 2. Memory and complete bath
 
 Fix a memory dimension $`d\ge2`$, an inverse temperature $`0\lt \beta\lt \infty`$, and a baseline energy gap $`\Delta>0`$. These parameters do not vary with bath size. The memory Hamiltonian is zero at the beginning and end, and the reset target is a fixed unit vector $`|0\rangle_S`$.

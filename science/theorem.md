@@ -4,6 +4,8 @@
 
 For independent qubits without a pairing, including the case of vanishing or zero gaps, see the [general criterion](bounded_gaps.md).
 
+For a separate limit in which the memory grows with the bath, see the [resonant square-root law](growing_memory.md).
+
 The statements below use the fixed parameters and complete resource boundary in the [model](model.md). The bath has $`N`$ pairs, so $`2N`$ physical qubits. All logarithms are natural.
 
 ## T1. Exact attainability threshold

@@ -16,7 +16,8 @@ The [general gap criterion](bounded_gaps.md) classifies reversible reset for any
 6. [Paired bath](paired_bath.md) embeds the compression into the thermally occupied one-excitation sectors without measurement or auxiliary memory.
 7. [Critical heat](critical_heat.md) gives the sharp heat curve, a matching sorter, and a converse for arbitrary vanishing error.
 8. [Accuracy–heat frontier](accuracy_heat_frontier.md) uses the same counts to attain the worst-input heat for each allowed channel error and identifies the reversible partial-reset points.
-9. [Physical interpretation](interpretation.md) explains why formal spectral density and thermodynamic reversibility are different requirements.
+9. [A growing memory at resonance](growing_memory.md) replaces the fixed dimension by a square-root number of memory qubits, proving a strict excess over the smooth heat-capacity estimate.
+10. [Physical interpretation](interpretation.md) explains why formal spectral density and thermodynamic reversibility are different requirements.
 
 Each proof has one authoritative home. The theorem page collects its consequences without replacing the detailed arguments.
 
@@ -32,6 +33,7 @@ Each proof has one authoritative home. The theorem page collects its consequence
 | Necessary-and-sufficient threshold T1 | S1, C1 and P1 | [Theorem](theorem.md) |
 | Exact critical heat and resonance | Gaussian shell counting and penalized spectral rearrangement | [Critical heat](critical_heat.md) |
 | Optimal heat at a fixed channel error and arithmetic saturation | Real failure penalties, thermal control of Weyl averaging, and Fourier coefficients of the shell count | [Accuracy–heat frontier](accuracy_heat_frontier.md) |
+| Growing-memory excess at resonance | Binomial rank comparison, reference-safe sorting and a within-shell average | [Growing memory](growing_memory.md) |
 | Dense available gaps with finite heat excess | Virtual energy-difference grid and S1 | [Theorem](theorem.md#a-dense-gap-regime-that-still-has-excess-heat) |
 
 For attribution and comparison, use [Related work](../references/RELATED_WORK.md) and the [source register](../references/LITERATURE.md). For numerical evidence, use [Verification](../verification/README.md). Finite computations inspect the stated formulas and constructions; the asymptotic and all-unitary quantifiers are supplied by the written proofs.

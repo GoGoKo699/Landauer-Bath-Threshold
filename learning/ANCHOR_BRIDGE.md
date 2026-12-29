@@ -573,3 +573,12 @@ A finite failure penalty $`\lambda\Delta`$ lets a basis state land outside the r
 The sort starts from a mixed memory. To make the channel work on an unknown memory, let a small subset of the existing thermal pairs choose a Weyl unitary on it. Their thermal basis states fall into bins whose total probabilities approach equal weights. With equally weighted Weyl operations the memory becomes mixed and independent of its reference. The actual finite bins approximate this operation, and their diagonal control leaves those pairs' energy fixed. The remaining pairs perform the sort. This illustrates how an explicit channel implementation accounts for a physical source of randomization in the sense discussed in VA16 §4.1. [Full construction and heat bound](../science/accuracy_heat_frontier.md#one-unitary-for-every-input)
 
 For a bit choose $`\alpha=\ln\phi`$, where $`\phi=(1+\sqrt5)/2`$, and set $`\lambda=3`$. One shell shift has the correct total count because $`\phi+\phi^{-2}=2`$. The two destination sectors then retain the thermal relative weight $`\phi^{-3}`$. Failure occurs with probability $`1/(1+\phi^3)\approx0.190983`$, and the mean bath gain is $`\beta Q=\ln\phi(1-3/(1+\phi^3))\approx0.205502`$. It equals the entropy lost by the memory. At vanishing error, reversibility would instead require an integer displacement $`\ln2/\ln\phi`$, which fails at this same temperature. [Proof of the saturation condition](../science/accuracy_heat_frontier.md#when-the-entropy-decrease-heat-is-attainable)
+
+<a id="growing-memory-example"></a>
+## 11. A growing memory on an exactly resonant bath
+
+Keep VA16 §2.3's entropy cost per bit, and take $`\beta\Delta=\ln2`$. For each memory qubit, one extra bath excitation supplies that heat. When the memory size grows like the square root of the bath size, a typical group of equally weighted inputs can straddle two destination shells.
+
+For example, suppose the continuous rank calculation asks for half a shell above an integer. The relative position $`u`$ in the source shell is uniform from zero to one. A rank fits in the lower shell when $`1+u\le\sqrt2`$. Thus a fraction $`2-\sqrt2\approx0.586`$ of the shell crosses into the higher one, **more than half**. The energy shift remains an integer on each basis vector even though its average is continuous.
+
+[Milestone M29](MILESTONES.md#m29) connects this example to the [Gaussian average and exact heat limit](../science/growing_memory.md). VA16 supplies the heat convention. The within-shell rank distribution and growing-dimension bound are derived here.

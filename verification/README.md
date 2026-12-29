@@ -145,3 +145,18 @@ At the largest tabulated point, $`N=10^{12}`$, the main construction gives the e
 The large-bath calculations never enumerate their Hilbert spaces. Rank-expansion acceptance uses exact Python integer arithmetic. Gibbs occupations, binomial-tail evaluations, heat bounds, and concentration bounds use floating-point arithmetic. Positive analytic probability bounds are kept positive on underflow, with logarithmic values recorded where needed; none is presented as an exact zero error. This is not an interval-arithmetic verification of the transcendental factors.
 
 The analytical arguments cover arbitrary bath size, all permitted unitaries, and all memory/reference inputs within the stated assumptions. The numerical checks cover the listed cases. The critical-window quadrature uses finite Gaussian and shell truncations, and the reported agreement is a floating-point diagnostic. Efficient gate synthesis and operation time lie outside the verification scope.
+
+## Growing memory at resonance
+
+Run `python scripts/check_growing_memory.py`. The grouped-rank routine uses integer binomial multiplicities and exact rational thermal weights. The limiting calculation integrates the bounded periodic correction over ten standard deviations on either side of the mean, splitting at each shell boundary. Its omitted contribution is below $`2\times10^{-23}`$ thermal units before quadrature and roundoff errors.
+
+```text
+c       smooth      limit       rank(1600)   rank(10000)
+0.25    0.14062500  0.18034573  0.18745776   0.18272031
+0.50    0.56250000  0.60222077  0.65625348   0.62069449
+1.00    2.25000000  2.28972077  2.75221815   2.44013230
+```
+
+The two finite columns show $`(\ln2)\mathbb E(L-K-m)`$ with overflow assigned excitation $`n`$. This [comparison statistic](../science/growing_memory.md) bounds the objective up to controlled errors. It is not an exact finite diamond-constrained optimum. The difference from the limit can remain appreciable even at ten thousand bath qubits.
+
+[Independent tests](../tests/test_growing_memory.py) enumerate small bath strings, average the rank cutoff over a midpoint grid and use an exponential tilt of the Gaussian to check the integral by full-shell probabilities. The tests run with the existing unittest command.
