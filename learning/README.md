@@ -21,7 +21,7 @@ The [map](MILESTONES.md) defines the project's understanding targets and their d
 | Phase | Milestones | Role in the story |
 |---|---|---|
 | [Background and preliminaries](MILESTONES.md#background-preliminaries) | M01–M14 | Connect states, Gibbs qubits, heat and control, entropy, channel accuracy, spectra, and concentration into the complete prescribed-bath task. |
-| [Narrative and innovation](MILESTONES.md#narrative-innovation) | M15–M30 | Follow the paired construction, extend the criterion to arbitrary bounded gaps, then find the paired heat at each allowed reset error. |
+| [Narrative and innovation](MILESTONES.md#narrative-innovation) | M15–M30 | Follow the paired construction, extend the criterion to arbitrary bounded gaps, then compare a growing resonant memory with fixed-memory heat at each allowed reset error. |
 
 The background ends with one operational model. The narrative connects the original threshold proof to the sharper spectral count at finite positive detuning. Each milestone has a central question, an understanding target, dependencies, a conceptual connection, and source pointers.
 
@@ -36,6 +36,7 @@ The background ends with one operational model. The narrative connects the origi
 | When does diverging detuning reach the Landauer heat? | [M28](MILESTONES.md#m28), the [threshold theorem](../science/theorem.md), and the [physical interpretation](../science/interpretation.md). |
 | How can equal deviations from a nominal gap give opposite answers? | [M28](MILESTONES.md#m28), [shared drift and variation](ANCHOR_BRIDGE.md#shared-drift), then the [general gap proof](../science/bounded_gaps.md). |
 | What is the exact minimum heat at finite positive detuning? | [M29–M30](MILESTONES.md#m29), the [worked example](ANCHOR_BRIDGE.md#critical-heat-example), and the [critical heat curve](../science/critical_heat.md#the-exact-heat-curve). |
+| Why does resonance leave excess heat when the memory grows? | [M29](MILESTONES.md#m29), [growing-memory example](ANCHOR_BRIDGE.md#growing-memory-example), then [the rank calculation](../science/growing_memory.md). |
 | When can partial reset be reversible? | [M30](MILESTONES.md#m30), the [partial-reset example](ANCHOR_BRIDGE.md#10-trade-heat-for-a-prescribed-reset-error), and the [saturation proof](../science/accuracy_heat_frontier.md#when-the-entropy-decrease-heat-is-attainable). |
 | What do the figures and finite examples verify? | [Verification guide](../verification/README.md), [data contracts](../results/README.md), and [claim map](../verification/CLAIMS.md). |
 

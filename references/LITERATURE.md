@@ -152,6 +152,14 @@ The proof proceeds through optimal binary discrimination and relative-entropy da
 - [arXiv:2607.27341v1](https://arxiv.org/abs/2607.27341v1), 29 July 2026.
 - **Checked locations:** the definitions of classical and quantum bits, the explicit work-system model, Eqs. (2)–(5), and the finite-interaction comparison. Its macroscopic bath/work assumptions and restricted control frequencies differ from the prescribed finite-bath model here. No journal publication is assumed for this version.
 
+<a id="ram17"></a>
+### [RAM17] Finite heat capacity
+
+**Jonathan G. Richens, Álvaro M. Alhambra and Lluis Masanes.** “Finite-bath corrections to the second law of thermodynamics.”
+
+- [arXiv:1702.03357v2](https://arxiv.org/abs/1702.03357v2), 10 April 2017.
+- Theorems 2 and 3, especially Eqs. (17)–(19), describe the smooth heat-capacity contribution to work bounds. The [growing-memory theorem](../science/growing_memory.md) derives its own entropy benchmark and the discrete correction for an identical-spin bath. This comparison was checked on 29 December 2026.
+
 ## Educational anchor
 
 <a id="va16"></a>
@@ -166,4 +174,4 @@ The proof proceeds through optimal binary discrimination and relative-entropy da
 
 ## Reading the attribution correctly
 
-The cited mathematical inequalities and finite-bath optimization methods are imported results. The [spectral certificate](../science/spectral_obstruction.md), the [uniform compression argument](../science/compression.md), and their [combination for paired gaps](../science/paired_bath.md) are proved within this repository. Source checks were current on **28 October 2026**. Later revisions may change theorem numbering or enlarge a paper's scope; the version links above make this comparison reproducible.
+The cited mathematical inequalities and finite-bath optimization methods are imported results. The [spectral certificate](../science/spectral_obstruction.md), the [uniform compression argument](../science/compression.md), and their [combination for paired gaps](../science/paired_bath.md) are proved within this repository. The original source checks date to **28 October 2026**. Later entries give their own dates. Later revisions may change theorem numbering or enlarge a paper's scope; the version links above make this comparison reproducible.

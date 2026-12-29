@@ -4,7 +4,13 @@ This repository characterizes Landauer attainability for arbitrary bounded
 gaps in independent thermal qubits. For a prescribed paired bath it also gives
 the exact limiting heat at finite positive collective detuning.
 
+A separate theorem treats a growing memory against an identical-spin bath.
+
 Canonical science:
+- science/growing_memory.md: m=floor(c sqrt(n)), c>0 fixed, beta Delta=ln 2.
+  The least worst-input heat at half-diamond error at most n^-2 has total
+  excess above m ln 2 that strictly exceeds the smooth value 9c^2/4.
+  See the rank comparison, uniform reset permutation and within-shell average.
 - science/model.md: apparatus, fixed parameters, heat/work boundary, population
   error, half-diamond convention, exact Landauer identity and nonresonance.
 - science/bounded_gaps.md: arbitrary rows of nonnegative, uniformly bounded
@@ -47,6 +53,7 @@ Attribution and verification:
 - verification/CLAIMS.md: each central statement and its proof/check evidence.
 - tests/test_bounded_gaps.py: exact spectrum matching and edge counts,
   frequency checks, finite displacement and tail-moment checks.
+- scripts/check_growing_memory.py: exact grouped rank statistic and limiting integral.
 - scripts/run_checks.py: deterministic finite numerical reproduction.
 - scripts/check_critical_heat.py: critical curve and finite spectral sorting.
 - scripts/check_accuracy_heat.py: fixed-error curve, exact finite rank check
@@ -58,11 +65,11 @@ Essential distinctions:
 - For the general theorem n counts physical qubits. The supremum of the
   phase mismatch over each fixed bounded frequency interval must vanish.
   Testing one fixed frequency at a time can miss a moving obstruction.
-- If all dimensionless gaps approach the same positive x uniformly, the sum
+- For fixed memory dimension, if all dimensionless gaps approach the same positive x uniformly, the sum
   of squared deviations from their row mean must diverge unless ln(d)/x is
   integral. At resonance all such rows permit reversible erasure.
 - For the paired results N counts pairs, giving n = 2N physical qubits.
-- d, beta, and Delta are fixed; beta > 0 and 0 < delta_N < Delta, with
+- For the paired model d, beta, and Delta are fixed; beta > 0 and 0 < delta_N < Delta, with
   delta_N tending to zero.
 - The collective variable is c_N=N(delta_N/Delta)^2.
 - Nonresonance ln(d)/(beta Delta) not in Z is needed for necessity, not for
@@ -90,6 +97,7 @@ Reading intentions:
   milestones and their linked canonical scientific sections.
 - For the main results: model, bounded_gaps, theorem, critical_heat and
   accuracy_heat_frontier. Follow each page’s links to its proof ingredients.
+- For growing-memory erasure: growing_memory, then check_growing_memory.
 - For implementation: bounded_gaps, compression, paired_bath, then verification.
 - For significance or priority: interpretation and RELATED_WORK together.
 - For a numerical plot: inspect its generating code and table, and retain

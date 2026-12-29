@@ -4,7 +4,7 @@
 
 This map records the project's understanding targets and their scientific dependencies. The **single educational anchor** is Sai Vinjanampathy and Janet Anders, *Quantum Thermodynamics* (2016), [arXiv:1508.06099v2](https://arxiv.org/abs/1508.06099v2). The [bridge](ANCHOR_BRIDGE.md) translates its notation and connects its treatment to the present model.
 
-The allocation is **14 background/preliminaries milestones and 16 narrative/innovation milestones**. The background connects quantum states, thermal populations, heat, channel accuracy, spectral constraints, and probability. The narrative first combines the obstruction and the construction into the paired threshold, extends the test to arbitrary bounded gaps, then uses a finer spectral count to obtain the exact heat at finite positive collective detuning. The scientific pages supply the specialist calculations.
+The allocation is **14 background/preliminaries milestones and 16 narrative/innovation milestones**. The background connects quantum states, thermal populations, heat, channel accuracy, spectral constraints, and probability. The narrative first combines the obstruction and the construction into the paired threshold, extends the test to arbitrary bounded gaps, then uses finer spectral counts to compare growing memories at resonance and fixed memories at finite positive collective detuning. The scientific pages supply the specialist calculations.
 
 ## Source conventions
 
@@ -312,12 +312,12 @@ M15–M19 build the obstruction. M20–M24 build a small-gap compression protoco
 <a id="m29"></a>
 ### M29. Count occupied shells and match spectral ranks
 
-**Central question:** How does the finite positive detuning scale determine the heat of an explicit reset permutation?
+**Central question:** How does the rank of an input within its excitation shell change the heat for a detuned bath or a growing resonant memory?
 
-- **Understanding target:** Explain why counting levels within a shell gives a centered Gaussian offset and Gibbs weighting shifts its mean. Use neighboring shell multiplicities to build $`A(u)`$, and explain why $`d`$ memory labels per bath state require $`A(T(u))=dA(u)`$. Connect the matched ranks to the heat average and the uniform reset guarantee.
+- **Understanding target:** Explain why counting levels within a shell gives a centered Gaussian offset and Gibbs weighting shifts its mean. Use neighboring shell multiplicities to build $`A(u)`$, and explain why $`d`$ memory labels per bath state require $`A(T(u))=dA(u)`$. Connect the matched ranks to the heat average and the uniform reset guarantee. For a growing memory, average the discrete shell displacement over a uniform rank and explain why this exceeds the smooth heat-capacity estimate.
 - **Dependencies and story role:** M10, M12–M14, M20–M23, and M28. Builds a new attaining protocol for a window where the small-gap construction no longer yields reversible erasure at nonresonance.
 - **Conceptual connection:** Rank counts determine where the information can move. Thermal weights determine the energy cost of that movement. A large available bandwidth alone supplies neither count near occupied levels nor small excess heat.
-- **Source pointers:** VA16 §§2.1 and 2.3 for context; project-supplied [shell counts](../science/critical_heat.md#counting-thermally-occupied-shells), [matching reset](../science/critical_heat.md#matching-reset-and-all-unitary-converse), and the [worked example](ANCHOR_BRIDGE.md#critical-heat-example). For the bandwidth comparison, see the [dense-gap consequence](../science/theorem.md#a-dense-gap-regime-that-still-has-excess-heat).
+- **Source pointers:** VA16 §§2.1 and 2.3 for context; project-supplied [shell counts](../science/critical_heat.md#counting-thermally-occupied-shells), [matching reset](../science/critical_heat.md#matching-reset-and-all-unitary-converse), and the [worked example](ANCHOR_BRIDGE.md#critical-heat-example). For the separate growing-memory limit, use the [within-shell example](ANCHOR_BRIDGE.md#growing-memory-example) and [exact limiting heat](../science/growing_memory.md). For the bandwidth comparison, see the [dense-gap consequence](../science/theorem.md#a-dense-gap-regime-that-still-has-excess-heat).
 
 <a id="m30"></a>
 ### M30. Optimize the heat at a prescribed reset error

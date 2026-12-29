@@ -83,6 +83,12 @@ The sufficiency argument concerns arbitrary rows of known, uniformly bounded qub
 
 The sorting rule itself follows [MMO16](LITERATURE.md#mmo16). The necessity result for maximal cooling in [T23](LITERATURE.md#t23) concerns ordered machine eigenvalues. Here the converse allows any rate of approach to reset, and the constructive direction gives one channel for every input. [X25](LITERATURE.md#x25) studies finite nonidentical thermal qubits and the cost of implementing cooling swaps. The present question is which prescribed sequences achieve vanishing excess heat under unrestricted driving. The equal-spin resonance in [AHJM11](LITERATURE.md#ahjm11) is recovered in the bit case.
 
+## Growing memories on a homogeneous bath
+
+[Richens, Alhambra and Masanes](LITERATURE.md#ram17) obtain finite-heat-capacity corrections to work bounds. The square of the entropy displacement divided by twice the dimensionless heat capacity gives the smooth comparison $`9c^2/4`$ here. The [growing-memory proof](../science/growing_memory.md) derives that comparison directly from the maximal entropy at a prescribed bath energy. It does not import an attainability statement from a continuum description or an expansion for a fixed task.
+
+The [identical-spin resonance](LITERATURE.md#ahjm11) is already present for a fixed target. Our claim charges the total heat of resetting $`\lfloor c\sqrt n\rfloor`$ unknown qubits at half-diamond accuracy $`n^{-2}`$ with a prescribed resonant bath. The finite sorting idea is shared with [MMO16](LITERATURE.md#mmo16). The additional step resolves the fractional rank in each shell as both the dimension and bath grow, proves uniform heat control and computes the positive correction left after the smooth heat-capacity term.
+
 ## Boundaries of the result
 
 The general criterion fixes memory dimension and positive temperature and assumes noninteracting Gibbs qubits with a uniform upper gap bound. The centered sum rule also requires all gaps to approach one positive value uniformly. The exact heat curve at finite positive collective detuning uses the paired spectrum. Gate complexity, locality requirements, catalysts, extra entropy sinks and interacting reservoirs remain separate questions.
