@@ -120,6 +120,14 @@ The general criterion assumes a product bath of qubits with uniformly bounded ga
 
 Predetermined global driving is allowed. There is no additional entropy sink, catalyst, refreshed reservoir or measurement record. Circuit complexity, locality and operation time are separate resources. The finite-bath certificates apply at their stated nonasymptotic parameters.
 
+## Reset heat for overlapping bands
+
+With k = ⌊√N⌋ the limiting heat above k ln 2 is 0.53948439… at spacing 2k and zero at spacing k. The smooth expression gives only 0.50224643… at 2k.
+
+The spin bath supplies the discrete rank law inside a shell and a channel test for worst-case inputs. See also [Landauer-Heat-Capacity-Gap](https://github.com/GoGoKo699/Landauer-Heat-Capacity-Gap). The engineered register fixes the Gibbs envelope and the band spacing.
+
+[Result and argument](science/periodic-shells.md)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

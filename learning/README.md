@@ -45,3 +45,9 @@ The background ends with one operational model. The narrative connects the origi
 In the general result $`n`$ counts qubits. For the paired results $`N`$ counts pairs, so the bath has $`2N`$ physical qubits. The memory dimension $`d`$, inverse temperature $`\beta`$, and baseline gap $`\Delta`$ stay fixed. Heat is energy gained by the complete bath. Entropies use natural logarithms, and full-channel error is half the diamond distance to the pure replacement channel.
 
 Global driving is allowed, and the specified bath receives the erased information. When $`c_N=N(\delta_N/\Delta)^2\to c`$ with $`0\lt c\lt\infty`$, the exact limiting heat equals the Landauer value precisely at the arithmetic resonances $`\ln d/(\beta\Delta)\in\mathbb Z`$. At divergence, the original construction reaches the Landauer value for all fixed parameters in the [model](../science/model.md). The [threshold theorem](../science/theorem.md) and [critical heat proof](../science/critical_heat.md) give the relevant limits and error guarantees.
+
+## Reset heat for overlapping bands
+
+Use [John Watrous, *The Theory of Quantum Information* (2018)](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf), §§3.3 and 4.3 alongside the existing milestones. List all memory labels consecutively for one bath microstate. Follow their ranks under energy sorting and compare the rounded output level with a smooth interpolation.
+
+[Work through the argument](../science/periodic-shells.md).
